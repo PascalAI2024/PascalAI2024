@@ -144,6 +144,18 @@ Coding agents do much of the building here, so the rules around them matter as m
 - **Fast models first, frontier models where it counts.** System 1 models, named after Kahneman's fast thinking, return a typed answer with a calibrated probability for classification, scoring, routing and extraction. They go first, and anything below the confidence gate escalates to a System 2 frontier model (Claude Opus 5.5, Fable 5.2, GPT-6.2 Sol) or a person. TypeSafe's Jev already suggests where each note in our knowledge base belongs, and we use its answer only above the gate. We are integrating Cloudflare Workers AI's Clef and Clef-flash (decisions) and Clairic (extraction) now. Gemini 4, Grok 4.7 and MiniMax M3 take second opinions and mechanical work.
 - **Secrets stay out of agents.** Coding agents start with secrets removed from their environment. A secrets vault with short-lived credentials, a one-time handoff that expires after 60 seconds, and recovery shares held by me is in rollout; it is not finished.
 
+### The multi-agent cockpit
+
+<img src="assets/work/multi-agent-cockpit.jpg" alt="Diagram of the multi-agent cockpit: a shared work board feeds a board runner on every machine, which sends jobs to cloud agents, a remote dev server or the local PC; a sidebar shows machines, jobs, accounts and voice; build, test and second-vendor review gates come before anything lands" width="850">
+
+The cockpit I run my engineering from, built on the Herdr terminal multiplexer. A shared work board hands each job to one agent on a timed lease, and a runner on every machine picks jobs by load and opens each one as a labelled tab. Cloud agents, a remote dev server and my own PC are lanes in one view. The source is private; this is how it works.
+
+### Agent swarms, and when not to use one
+
+<img src="assets/work/agent-swarm.jpg" alt="Diagram of an agent swarm: a Gemini 4 orchestrator fans work out to up to six worker agents, each with one scoped task in its own git worktree, under a time box, a stop at the first rate-limit error, no paid overages and a checker before any pull request" width="850">
+
+An orchestrator model fans work out to up to six workers, each with one scoped task in its own git worktree, under a time box, a stop at the first rate-limit error and no paid overages. A checker has to pass before any pull request opens. In our trials a swarm wins on many independent fixes, and one strong agent wins a timed optimisation problem that needs a single plan, so the shape is chosen per job.
+
 ## Interactive 3D
 
 ### [Swiss lever escapement](https://ingeniousdigital.com/showcase/escapement.html) · a working watch mechanism
