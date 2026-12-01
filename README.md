@@ -152,9 +152,15 @@ The cockpit I run my engineering from, built on the Herdr terminal multiplexer. 
 
 ### Agent swarms, and when not to use one
 
-<img src="assets/work/agent-swarm.jpg" alt="Diagram of an agent swarm: a Gemini 4 orchestrator fans work out to up to six worker agents, each with one scoped task in its own git worktree, under a time box, a stop at the first rate-limit error, no paid overages and a checker before any pull request" width="850">
+<img src="assets/work/agent-swarm.jpg" alt="Diagram of an agent swarm: a Gemini 4 orchestrator fans work out to a handful of workers, each with one scoped task in its own git worktree under a written brief with hard rules, no deletes or git writes, a verifier that checks every change and a watch on the plan's quota" width="850">
 
-An orchestrator model fans work out to up to six workers, each with one scoped task in its own git worktree, under a time box, a stop at the first rate-limit error and no paid overages. A checker has to pass before any pull request opens. In our trials a swarm wins on many independent fixes, and one strong agent wins a timed optimisation problem that needs a single plan, so the shape is chosen per job.
+An orchestrator model fans work out to a handful of workers, each with one scoped task in its own git worktree and a written brief with hard rules. A verifier checks every change before it is applied. In our trials a swarm cleared a few hundred board items and CRM tasks, and one strong agent beat a swarm on a timed optimisation problem that needs a single plan, so the shape is chosen per job.
+
+### An AI benchmark on OpenTTD
+
+<img src="assets/work/opentdd-benchmark.jpg" alt="Diagram of the OpenTDD benchmark: in one track a model writes a Squirrel AI that runs headless on a fixed seed and is polled for results; in the other, live agents each run a company on one shared map on a dedicated OpenTTD server through a GameScript bridge; every match records its actions, a minimap and each company's income and cargo" width="850">
+
+OpenTDD measures how well AI systems run a transport company in OpenTTD, the open-source transport-tycoon game. In one track a model writes a Squirrel AI that plays headless on a fixed seed, five simulated years in about a second and a half. In the other, live agents each run their own company on one shared map through a GameScript bridge and act once per game step. The match harness has run end to end; the source is private.
 
 ## Interactive 3D
 
@@ -200,6 +206,8 @@ The [IGD Games hub](https://games.ingeniousdigital.com/) showcases browser-game 
 - **SubTerra Lite** — guide an ant colony and its pheromone trails.
 - **Papardes Zieds** — puzzles inspired by Latvian folklore.
 - **Halligan** — a developing tactical planning prototype.
+
+AI agents play-test builds through an agent bridge that freezes the game, steps it with input and returns state and a screenshot. In one pass over six games it found a button sitting off-screen that every passing test had missed.
 
 `TypeScript` · `Phaser` · `PixiJS` · `HTML5` · [Game lab story](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/igd-games.md)
 
