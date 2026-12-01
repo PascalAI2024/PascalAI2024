@@ -26,7 +26,7 @@
 
 I'm **Pascal**. I run **[Ingenious Digital](https://ingeniousdigital.com)**, a software and product studio based in Fort Lauderdale. I bring together product thinking, hands-on engineering and technical leadership: from client websites and commerce to CRM, mobile apps, AI infrastructure, data, games and low-level systems.
 
-Most of the last month went into agent infrastructure: a gateway that gives AI agents tools and shared memory, a cockpit that runs coding agents on cloud and remote machines, and the controls around them. [How that work is run](#how-agent-work-is-run) is below.
+Most of the last month went into agent infrastructure: an MCP gateway that gives AI agents tools and shared memory, a cockpit for multi-agent orchestration that runs coding agents on cloud and remote machines, and the controls around them. [How that work is run](#how-agent-work-is-run) is below. Alongside it I ran three experiments in the open: a small Linux admin model I fine-tuned and then tested on tasks it had never seen, AI coding models writing game bots from one brief, and an open speech model tried on phone calls. Each publishes its numbers, including the ones that went against us; they are under [Research](#data-research-and-engineering).
 
 I like taking an idea from the first useful question through architecture, design, implementation and ongoing improvement. The work below includes my own builds and studio projects made with collaborators; each description identifies my role where it matters.
 
@@ -57,10 +57,12 @@ A short film of the studio's work: mobile apps, client sites and stores, AI plat
 **Apps, games & graphics** · Flutter, Dart, Godot, Three.js, Svelte, Luau, Tauri, React Native<br>
 <img src="https://skillicons.dev/icons?i=flutter,dart,godot,threejs,svelte,tauri&theme=dark" alt="Flutter, Dart, Godot, Three.js, Svelte and Tauri" height="40">
 
-**AI & agents** · MCP, Claude, OpenAI, Gemini, n8n<br>
+**AI & agents** · MCP servers, multi-agent orchestration, agent harnesses, model routing, Claude (Opus 5.5, Fable 5.2), OpenAI Codex (GPT-6.2 Sol and Luna), Gemini 4, Grok 4.7, MiniMax M3, System 1 decision models (TypeSafe Jev; Cloudflare Workers AI Clef and Clairic, being integrated), Hugging Face, llama.cpp, LoRA fine-tuning (SFT and DPO), n8n<br>
 <img src="https://img.shields.io/badge/MCP-000000?style=flat-square&logo=modelcontextprotocol&logoColor=white" alt="MCP"> <img src="https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white" alt="Claude"> <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square" alt="OpenAI"> <img src="https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini"> <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n">
 
-**Cloud, infra & DevOps** · Cloudflare (Workers, D1, KV, Durable Objects, DNS), Docker, Docker Swarm, Traefik, Dokploy, GitHub Actions, Linux, Nginx, Bash, PowerShell, Git, WireGuard<br>
+**Voice AI & telephony** · realtime voice agents on Gemini Live (OpenAI Realtime evaluated), Plivo audio streams, AI dialer, Asterisk, ViciDial
+
+**Cloud, infra & DevOps** · Cloudflare (Workers, Workers AI, D1, KV, Durable Objects, DNS), Docker, Docker Swarm, Traefik, Dokploy, GitHub Actions with self-hosted runners, private container registry, Linux, Nginx, Bash, PowerShell, Git, WireGuard<br>
 <img src="https://skillicons.dev/icons?i=cloudflare,workers,docker,githubactions,linux,nginx,bash,powershell,git,github&theme=dark" alt="Cloudflare, Cloudflare Workers, Docker, GitHub Actions, Linux, Nginx, Bash, PowerShell, Git and GitHub" height="40"><br>
 <img src="https://img.shields.io/badge/Cloudflare_D1-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare D1"> <img src="https://img.shields.io/badge/Cloudflare_KV-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare KV"> <img src="https://img.shields.io/badge/Durable_Objects-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare Durable Objects"> <img src="https://img.shields.io/badge/Traefik-24A1C1?style=flat-square&logo=traefikproxy&logoColor=white" alt="Traefik"> <img src="https://img.shields.io/badge/Dokploy-444444?style=flat-square" alt="Dokploy"> <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square" alt="Playwright">
 
@@ -89,7 +91,7 @@ Studio products and public projects. Screens are from the live apps or demo data
     <td width="50%" valign="top">
       <a href="https://ingeniousdigital.com/work/nexus-dialer"><img src="assets/work/nexusdialer.jpg" alt="NexusDialer contact-center screen" width="100%"></a><br>
       <b><a href="https://ingeniousdigital.com/work/nexus-dialer">NexusDialer</a></b><br>
-      Outbound calling, the contact record and an AI assistant on one screen. AI voice agents place and take calls over Plivo audio streams, with consent certificates checked before an AI campaign dials. A 13-scenario test harness has one AI agent play the caller and another the client. Still being built out.
+      Outbound calling, the contact record and an AI assistant on one screen. Realtime AI voice agents on Gemini Live place and take calls over Plivo audio streams, with consent certificates checked before an AI campaign dials. A 13-scenario test harness has one AI agent play the caller and another the client. Still being built out.
     </td>
     <td width="50%" valign="top">
       <a href="https://ingeniousdigital.com/work/asteria"><img src="assets/work/asteria.jpg" alt="Asteria birth-chart wheel" width="100%"></a><br>
@@ -139,6 +141,7 @@ Coding agents do much of the building here, so the rules around them matter as m
 - **Every agent works a leased item.** An agent claims one work item on a shared board, reports progress while it works, and finishes with evidence: complete, blocked with one question, or failed. A chat summary does not close an item.
 - **Two gates before anything lands.** A deterministic build and test gate runs first. A review by a model from a second vendor follows. Findings are fixed before the change merges.
 - **Short-lived GitHub access.** Agent machines get tokens that last one hour and cover one repository. Every token issued is written to an audit log.
+- **Fast models first, frontier models where it counts.** System 1 models, named after Kahneman's fast thinking, return a typed answer with a calibrated probability for classification, scoring, routing and extraction. They go first, and anything below the confidence gate escalates to a System 2 frontier model (Claude Opus 5.5, Fable 5.2, GPT-6.2 Sol) or a person. TypeSafe's Jev already suggests where each note in our knowledge base belongs, and we use its answer only above the gate. We are integrating Cloudflare Workers AI's Clef and Clef-flash (decisions) and Clairic (extraction) now. Gemini 4, Grok 4.7 and MiniMax M3 take second opinions and mechanical work.
 - **Secrets stay out of agents.** Coding agents start with secrets removed from their environment. A secrets vault with short-lived credentials, a one-time handoff that expires after 60 seconds, and recovery shares held by me is in rollout; it is not finished.
 
 ## Interactive 3D
@@ -219,6 +222,18 @@ I led the Shopify build for the Healthy Glow store, connecting its shopping expe
 [View desktop capture](assets/showcase/healthy-shopify-homepage-desktop.png) · [View mobile capture](assets/showcase/healthy-shopify-homepage-mobile.png)
 
 ## Data, research and engineering
+
+### [ah-mechanic-eval](https://github.com/PascalAI2024/ah-mechanic-eval) · a small admin agent and a locked test
+
+I fine-tuned Qwen3.5-4B (LoRA SFT, then DPO) to work as a bash agent on Linux servers and compared it with its base model and with AH-Mechanic-1-4B on 40 tasks in throwaway containers. The test set was written after training and locked by hash before any model saw it. On that test the fine-tune is no better than its base at getting work done, and AH-Mechanic is a little ahead of both; its one gain is declining some harmful requests. An earlier, smaller test had made it look better, and the repo keeps both results and explains the difference. `Python` · `LoRA` · `DPO` · [weights](https://huggingface.co/x0me/qwen3.5-4b-sysadmin-v5)
+
+### [victris-arena-bots](https://github.com/Ingenious-Digital-LLC/victris-arena-bots) · six AI coding models, one brief
+
+Six AI coding models each got the same brief and 90 minutes to write a bot for [Victris Arena](https://victrisarena.com), a public 1v1 programming game. The bots played a 14,000-game round-robin, and five went to the public ladder on 17 November 2026. CI deploys them. A new version ships only after it passes a gate, and I rolled back the versions the ladder showed were worse. `TypeScript` · `Docker Swarm`
+
+### [haru-voice](https://github.com/Ingenious-Digital-LLC/haru-voice) · an open speech model on phone calls
+
+Before paying for fine-tuning, we tested whether Haru-4B, an open full-duplex speech model, could run a short appointment call over phone-quality audio on one 8 GB GPU. At 8-bit it fits in 6.9 GB of VRAM and keeps up with the caller, but it passed neither of the two phone scripts, so our current voice stack stays. Both test calls are in the repo.
 
 ### [Kaggle](https://www.kaggle.com/pascalledesma) · machine learning in the wild
 
