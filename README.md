@@ -144,6 +144,24 @@ Coding agents do much of the building here, so the rules around them matter as m
 - **Fast models first, frontier models where it counts.** System 1 models, named after Kahneman's fast thinking, return a typed answer with a calibrated probability for classification, scoring, routing and extraction. They go first, and anything below the confidence gate escalates to a System 2 frontier model (Claude Opus 5.5, Fable 5.2, GPT-6.2 Sol) or a person. TypeSafe's Jev already suggests where each note in our knowledge base belongs, and we use its answer only above the gate. We are integrating Cloudflare Workers AI's Clef and Clef-flash (decisions) and Clairic (extraction) now. Gemini 4, Grok 4.7 and MiniMax M3 take second opinions and mechanical work.
 - **Secrets stay out of agents.** Coding agents start with secrets removed from their environment. A secrets vault with short-lived credentials, a one-time handoff that expires after 60 seconds, and recovery shares held by me is in rollout; it is not finished.
 
+### The multi-agent cockpit
+
+<img src="assets/work/multi-agent-cockpit.jpg" alt="Diagram of the multi-agent cockpit: a shared work board feeds a board runner on every machine, which sends jobs to cloud agents, a remote dev server or the local PC; a sidebar shows machines, jobs, accounts and voice; build, test and second-vendor review gates come before anything lands" width="850">
+
+The cockpit I run my engineering from, built on the Herdr terminal multiplexer. A shared work board hands each job to one agent on a timed lease, and a runner on every machine picks jobs by load and opens each one as a labelled tab. Cloud agents, a remote dev server and my own PC are lanes in one view. The source is private; this is how it works.
+
+### Agent swarms, and when not to use one
+
+<img src="assets/work/agent-swarm.jpg" alt="Diagram of an agent swarm: a Gemini 4 orchestrator fans work out to a handful of workers, each with one scoped task in its own git worktree under a written brief with hard rules, no deletes or git writes, a verifier that checks every change and a watch on the plan's quota" width="850">
+
+An orchestrator model fans work out to a handful of workers, each with one scoped task in its own git worktree and a written brief with hard rules. A verifier checks every change before it is applied. In our trials a swarm cleared a few hundred board items and CRM tasks, and one strong agent beat a swarm on a timed optimisation problem that needs a single plan, so the shape is chosen per job.
+
+### An AI benchmark on OpenTTD
+
+<img src="assets/work/opentdd-benchmark.jpg" alt="Diagram of the OpenTDD benchmark: in one track a model writes a Squirrel AI that runs headless on a fixed seed and is polled for results; in the other, live agents each run a company on one shared map on a dedicated OpenTTD server through a GameScript bridge; every match records its actions, a minimap and each company's income and cargo" width="850">
+
+OpenTDD measures how well AI systems run a transport company in OpenTTD, the open-source transport-tycoon game. In one track a model writes a Squirrel AI that plays headless on a fixed seed, five simulated years in about a second and a half. In the other, live agents each run their own company on one shared map through a GameScript bridge and act once per game step. The match harness has run end to end; the source is private.
+
 ## Interactive 3D
 
 ### [Swiss lever escapement](https://ingeniousdigital.com/showcase/escapement.html) · a working watch mechanism
@@ -188,6 +206,8 @@ The [IGD Games hub](https://games.ingeniousdigital.com/) showcases browser-game 
 - **SubTerra Lite** — guide an ant colony and its pheromone trails.
 - **Papardes Zieds** — puzzles inspired by Latvian folklore.
 - **Halligan** — a developing tactical planning prototype.
+
+AI agents play-test builds through an agent bridge that freezes the game, steps it with input and returns state and a screenshot. In one pass over six games it found a button sitting off-screen that every passing test had missed.
 
 `TypeScript` · `Phaser` · `PixiJS` · `HTML5` · [Game lab story](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/igd-games.md)
 
