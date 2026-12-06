@@ -26,7 +26,7 @@
 
 I'm **Pascal**. I run **[Ingenious Digital](https://ingeniousdigital.com)**, a software and product studio based in Fort Lauderdale. I bring together product thinking, hands-on engineering and technical leadership: from client websites and commerce to CRM, mobile apps, AI infrastructure, data, games and low-level systems.
 
-Most of the last month went into agent infrastructure: an MCP gateway that gives AI agents tools and shared memory, a cockpit for multi-agent orchestration that runs coding agents on cloud and remote machines, and the controls around them. [How that work is run](#how-agent-work-is-run) is below. Alongside it I ran three experiments in the open: a small Linux admin model I fine-tuned and then tested on tasks it had never seen, AI coding models writing game bots from one brief, and an open speech model tried on phone calls. Each publishes its numbers, including the ones that went against us; they are under [Research](#data-research-and-engineering).
+Most of the last month went into agent infrastructure and applied ML: an MCP gateway that gives AI agents tools and shared memory, a custom Antigravity fleet cockpit plugin (`jarvis-fleet`) for multi-host orchestration across local machines and cloud GPUs, and the rules around them. [How that work is run](#how-agent-work-is-run) is below. Alongside it I built real-time ML game bots on Victris Arena, shipped live 3D and arcade browser games on Patch and Zero Day City, and ran Kaggle competition tracks across translation, tabular modeling, optimal control and program synthesis. Each publishes its numbers, including the ones that went against us; they are under [IGD Game Labs](#igd-game-labs) and [Research](#data-research-and-engineering).
 
 I like taking an idea from the first useful question through architecture, design, implementation and ongoing improvement. The work below includes my own builds and studio projects made with collaborators; each description identifies my role where it matters.
 
@@ -46,7 +46,7 @@ A short film of the studio's work: mobile apps, client sites and stores, AI plat
 <img src="https://skillicons.dev/icons?i=wordpress,php,js,ts,html,css,react,nextjs,astro,svelte,tailwind,vite&theme=dark" alt="WordPress, PHP, JavaScript, TypeScript, HTML, CSS, React, Next.js, Astro, Svelte, Tailwind and Vite" height="40"><br>
 <img src="https://img.shields.io/badge/Shopify-96BF48?style=flat-square&logo=shopify&logoColor=white" alt="Shopify"> <img src="https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white" alt="Stripe">
 
-**Backend & data** · Elixir, Phoenix LiveView, Oban, Node.js, Bun, Python, FastAPI, PostgreSQL, SQLite, Redis, Supabase, Prisma, SpacetimeDB, LightGBM<br>
+**Backend & data** · Elixir, Phoenix LiveView, Oban, Node.js, Bun, Python, FastAPI, PyTorch, LightGBM, PostgreSQL, SQLite, Redis, Supabase, Prisma, SpacetimeDB<br>
 <img src="https://skillicons.dev/icons?i=elixir,nodejs,bun,python,fastapi,postgres,sqlite,redis,supabase,prisma&theme=dark" alt="Elixir, Node.js, Bun, Python, FastAPI, PostgreSQL, SQLite, Redis, Supabase and Prisma" height="40"><br>
 <img src="https://img.shields.io/badge/Phoenix_LiveView-FD4F00?style=flat-square&logo=phoenixframework&logoColor=white" alt="Phoenix LiveView"> <img src="https://img.shields.io/badge/Oban-4B275F?style=flat-square" alt="Oban">
 
@@ -57,7 +57,7 @@ A short film of the studio's work: mobile apps, client sites and stores, AI plat
 **Apps, games & graphics** · Flutter, Dart, Godot, Three.js, Svelte, Luau, Tauri, React Native<br>
 <img src="https://skillicons.dev/icons?i=flutter,dart,godot,threejs,svelte,tauri&theme=dark" alt="Flutter, Dart, Godot, Three.js, Svelte and Tauri" height="40">
 
-**AI & agents** · MCP servers, multi-agent orchestration, agent harnesses, model routing, Claude (Opus 5.5, Fable 5.2), OpenAI Codex (GPT-6.2 Sol and Luna), Gemini 4, Grok 4.7, MiniMax M3, System 1 decision models (TypeSafe Jev; Cloudflare Workers AI Clef and Clairic, being integrated), Hugging Face, llama.cpp, LoRA fine-tuning (SFT and DPO), n8n<br>
+**AI & agents** · MCP servers, custom Antigravity UI plugins, multi-agent orchestration, agent harnesses, model routing, Claude (Opus 5.5, Fable 5.2), OpenAI Codex (GPT-6.2 Sol and Luna), Gemini 4, Grok 4.7, MiniMax M3, System 1 decision models (TypeSafe Jev; Cloudflare Workers AI Clef and Clairic, being integrated), Hugging Face, llama.cpp, LoRA fine-tuning (SFT and DPO), n8n<br>
 <img src="https://img.shields.io/badge/MCP-000000?style=flat-square&logo=modelcontextprotocol&logoColor=white" alt="MCP"> <img src="https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=claude&logoColor=white" alt="Claude"> <img src="https://img.shields.io/badge/OpenAI-412991?style=flat-square" alt="OpenAI"> <img src="https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini"> <img src="https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white" alt="n8n">
 
 **Voice AI & telephony** · realtime voice agents on Gemini Live (OpenAI Realtime evaluated), Plivo audio streams, AI dialer, Asterisk, ViciDial
@@ -144,6 +144,20 @@ Coding agents do much of the building here, so the rules around them matter as m
 - **Fast models first, frontier models where it counts.** System 1 models, named after Kahneman's fast thinking, return a typed answer with a calibrated probability for classification, scoring, routing and extraction. They go first, and anything below the confidence gate escalates to a System 2 frontier model (Claude Opus 5.5, Fable 5.2, GPT-6.2 Sol) or a person. TypeSafe's Jev already suggests where each note in our knowledge base belongs, and we use its answer only above the gate. We are integrating Cloudflare Workers AI's Clef and Clef-flash (decisions) and Clairic (extraction) now. Gemini 4, Grok 4.7 and MiniMax M3 take second opinions and mechanical work.
 - **Secrets stay out of agents.** Coding agents start with secrets removed from their environment. A secrets vault with short-lived credentials, a one-time handoff that expires after 60 seconds, and recovery shares held by me is in rollout; it is not finished.
 
+### Jarvis Fleet Cockpit · custom Antigravity plugin (v1.9.0)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work/jarvis-fleet-radial-dark.jpg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/work/jarvis-fleet-radial-light.jpg">
+  <img alt="Jarvis Fleet Cockpit custom Antigravity plugin showing the mixed-silhouette radial topology across PC Swarm, Devbox, Mac Mini, Colab GPU and Kaggle compute" src="assets/work/jarvis-fleet-radial-dark.jpg" width="850">
+</picture>
+
+A custom Antigravity UI sidecar plugin and dispatch skill that tracks local swarm workers, remote hosts (PC Swarm, Mac Mini, Devbox) and cloud compute (Colab GPU, Kaggle GPU/CPU) in one live view. The sidecar is zero-dependency Node.js and stays credential-free: it reads local swarm state, host telemetry and a mirrored six-lane Kanban board (`board.json`), while UI actions only append allowlisted lines to `intents.jsonl` for the orchestrator to execute.
+
+<img src="assets/work/jarvis-fleet-mission-dark.jpg" alt="Jarvis Fleet Cockpit Mission Control view with per-host compute deck rail, orthogonal live dispatch bus, offload bays and deterministic alerts" width="850">
+
+A second **Mission Control** view switches the same live data into a compute deck rail, an orthogonal dispatch bus and deterministic alerts for idle Colab compute units, stalled workers and unreachable hosts. Private source; verified at `v1.9.0` (38/38 unit tests, 7/7 plugin manifests valid).
+
 ### The multi-agent cockpit
 
 <img src="assets/work/multi-agent-cockpit.jpg" alt="Diagram of the multi-agent cockpit: a shared work board feeds a board runner on every machine, which sends jobs to cloud agents, a remote dev server or the local PC; a sidebar shows machines, jobs, accounts and voice; build, test and second-vendor review gates come before anything lands" width="850">
@@ -197,7 +211,40 @@ A Flutter Gmail cleanup game: group messages by sender, swipe through them and e
 
 ## IGD Game Labs
 
-The [IGD Games hub](https://games.ingeniousdigital.com/) showcases browser-game experiments. Studio projects include:
+### [Apex Drift: Sunset Syndicate](https://patch.gg/games/pascal/apex-drift) · 3D arcade drift racer (v0.2.0)
+
+<a href="https://patch.gg/games/pascal/apex-drift"><img src="assets/work/apex-drift-mid-drift.jpg" alt="Apex Drift: Sunset Syndicate mid-drift on Pacific Overpass at 39 degrees slip and 194 km/h with magenta boost charge trails" width="850"></a>
+
+A Three.js 3D arcade drift racer live on Patch (`v0.2.0`) with custom lateral slide physics, three boost tiers (amber, magenta, White-Hot Overdrive), three circuits (Pacific Overpass, Redrock Switchback and Neon Harbor 2 AM rain), garage upgrades, procedural Web Audio, Daily Ghost splits and 4-player online rooms.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://patch.gg/games/pascal/apex-drift"><img src="assets/work/apex-drift-boost-surge.jpg" alt="Apex Drift: White-Hot Overdrive boost surge at 339 km/h down the sunset viaduct" width="100%"></a><br>
+      <sub>White-Hot Overdrive release at 339 km/h on Pacific Overpass.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://patch.gg/games/pascal/apex-drift"><img src="assets/work/apex-drift-neon-harbor.jpg" alt="Apex Drift: Neon Harbor 2 AM rain circuit hitting a boost pad at 270 km/h" width="100%"></a><br>
+      <sub>Neon Harbor 2 AM rain circuit, boost pad chain at 270 km/h.</sub>
+    </td>
+  </tr>
+</table>
+
+More live browser arcade games on Patch:
+
+- **[Omakase Overdrive](https://patch.gg/games/pascal/omakase-overdrive)** (`v0.5.2`): conveyor-belt sushi counter game with six modular appliances, five dinner shifts and a shared daily mode.
+- **[Pinforge](https://patch.gg/games/pascal/pinforge)** (`v0.5.2`): 28-pin clockwork foundry roguelike with brass steam flippers, permanent pin reforging and daily runs.
+- **[Ember Drift](https://patch.gg/games/pascal/ember-drift)** (`v0.4.2`): four-realm survival arcade game with phase-dashing, lantern chains, unlockable spirits and live leaderboards.
+
+### [Zero Day City](https://zerodaycity.com) · browser hacking game on a real Linux kernel
+
+<a href="https://zerodaycity.com/play/"><img src="assets/work/zero-day-city.jpg" alt="Zero Day City live browser workspace running a real Linux shell in WebAssembly beside WYN 87.9 street radio and the MOTH assistant" width="850"></a>
+
+A browser hacking and investigative mystery game set in Wynwood, Miami, live at [zerodaycity.com](https://zerodaycity.com) and [zerodaycity.com/play/](https://zerodaycity.com/play/). The page boots a real Linux kernel in WebAssembly (`unkernel`), gives the player a root shell wired to a sealed fictional network and pairs it with an OpenStreetMap Wynwood map, four cold cases, live camera feeds (Heron Grid), street witnesses, optional cloud saves and a sealed headless AI benchmark (`npm run bench`). `803` Node tests pass on `main`.
+
+### [IGD Games hub](https://games.ingeniousdigital.com/) · browser game prototypes
+
+The [IGD Games hub](https://games.ingeniousdigital.com/) hosts 14 browser-game experiments. Studio projects include:
 
 <a href="https://games.ingeniousdigital.com/"><img src="assets/showcase/game-menu-framed-visual.png" alt="IGD Games browser game hub" width="850"></a>
 
@@ -209,7 +256,7 @@ The [IGD Games hub](https://games.ingeniousdigital.com/) showcases browser-game 
 
 AI agents play-test builds through an agent bridge that freezes the game, steps it with input and returns state and a screenshot. In one pass over six games it found a button sitting off-screen that every passing test had missed.
 
-`TypeScript` · `Phaser` · `PixiJS` · `HTML5` · [Game lab story](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/igd-games.md)
+`TypeScript` · `Three.js` · `WebAssembly` · `Phaser` · `PixiJS` · `HTML5` · [Game lab story](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/igd-games.md)
 
 ## Client websites
 
@@ -247,17 +294,37 @@ I led the Shopify build for the Healthy Glow store, connecting its shopping expe
 
 I fine-tuned Qwen3.5-4B (LoRA SFT, then DPO) to work as a bash agent on Linux servers and compared it with its base model and with AH-Mechanic-1-4B on 40 tasks in throwaway containers. The test set was written after training and locked by hash before any model saw it. On that test the fine-tune is no better than its base at getting work done, and AH-Mechanic is a little ahead of both; its one gain is declining some harmful requests. An earlier, smaller test had made it look better, and the repo keeps both results and explains the difference. `Python` · `LoRA` · `DPO` · [weights](https://huggingface.co/x0me/qwen3.5-4b-sysadmin-v5)
 
-### [victris-arena-bots](https://github.com/Ingenious-Digital-LLC/victris-arena-bots) · six AI coding models, one brief
+### [victris-arena-bots](https://github.com/Ingenious-Digital-LLC/victris-arena-bots) · real-time simultaneous-move ML game bots
 
-Six AI coding models each got the same brief and 90 minutes to write a bot for [Victris Arena](https://victrisarena.com), a public 1v1 programming game. The bots played a 14,000-game round-robin, and five went to the public ladder on 17 November 2026. CI deploys them. A new version ships only after it passes a gate, and I rolled back the versions the ladder showed were worse. `TypeScript` · `Docker Swarm`
+Started as a 6-model, 90-minute benchmark on [Victris Arena](https://victrisarena.com), a public 1v1 programming game (`14,000`-game round-robin; five bots deployed to the public ladder on 17 November 2026). From there the lineup grew into five distinct ML and search bots running zero-dependency TypeScript inside `1 vCPU / 256 MiB` Docker Swarm containers under strict `< 90 ms` p99 tick budgets, with zero crashes or timeouts across unseen multi-hundred-game validation pools:
+
+- **IGD-Vanguard (`v5`, Open League):** stateful int8 Sequence Opponent-Action GRU (`691K` params, `0.41` to `0.62 ms/tick`, trained on `3,000` top-20 replays) paired with uniform `8x8` Depth 2 to 5 simultaneous-move Nash search (`67.05 ms` cloud p99; `72.2%` vs `v4`; `59.7%` score, `+9.7 pp`, in isolated zero-GRU ablation).
+- **IGD-Bastion (`v5`, Open League):** 2D `SpatialResNetV3` (`2.27M` params, `2.48 MB` int8) and a regularized terrain-aware antisymmetric NNUE `LeafValueNet` inside uniform `7x7` Depth 2 to 5 Nash search (`79.57 ms` cloud p99; `+24.0 pp` unseen zero-neural ablation across all three maps).
+- **IGD-Hydra (`v5`, Open League):** dual-pillar tactical GRU plus monotonic leaf GBDT (`73.18 ms` p99; `66.7%` vs `v4`; `+7.6 pp` zero-ML ablation).
+- **IGD-Phantom (Open League):** counter-meta search with monotonic LightGBM and CatBoost residual leaf evaluators, plus active Colab GPU `egov2` behavioral cloning and PPO reinforcement learning work.
+- **IGD-Neon (`v10`, The Turing Pit league, isolated from Open League):** distilled `22.2 KB` terrain-calibrated residual `LeafValueNet` inside uniform `8x8` Depth 2 to 5 Nash with obstacle self-peek and bank-shot search (`68.45 ms` cloud p99; `73.6%` vs `v9`; `60.0%` vs a 6-opponent live field; `+8.0 pp` across a 324-game isolated zero-ML ablation).
+
+The main engineering finding: hand-tuned heuristic overrides hit a ceiling and actively regressed (`-10.7 pp` on Hydra; holding ranged fire raised hit rate from `34%` to `41%` while losing `47.3%` head-to-head against live `v9`). Every release now filters movement targets to free-decision ticks (`cdMove === 0`) and ships only after per-map head-to-head gates and isolated zero-ML ablations pass. `TypeScript` · `PyTorch` · `LightGBM` · `Docker Swarm`
 
 ### [haru-voice](https://github.com/Ingenious-Digital-LLC/haru-voice) · an open speech model on phone calls
 
 Before paying for fine-tuning, we tested whether Haru-4B, an open full-duplex speech model, could run a short appointment call over phone-quality audio on one 8 GB GPU. At 8-bit it fits in 6.9 GB of VRAM and keeps up with the caller, but it passed neither of the two phone scripts, so our current voice stack stays. Both test calls are in the repo.
 
-### [Kaggle](https://www.kaggle.com/pascalledesma) · machine learning in the wild
+### [Kaggle](https://www.kaggle.com/pascalledesma) · machine learning competitions and research
 
-Research and competitions across reasoning, scientific data and agent security. I completed MIT IDSS's Data Science and Machine Learning program in 2025.
+Kaggle Competitions Expert (`46` competitions entered as of December 2026, `1` silver and `1` bronze medal; profile rank `1,778 / 225,021`, November 2026 snapshot). Completed MIT IDSS's Data Science and Machine Learning program in 2025.
+
+| Competition | State | Standing (verified Dec 5, 2026) | Engineering notes |
+|---|---|---|---|
+| **Deep Past Machine Translation** | Closed (Mar 2026) | **`#67 / 2,674`** (top 2.5%) | ByT5 ensembles with metric-exact `sqrt(BLEU * chrF++)` MBR decoding; positive private shakeup (`35.95` to `36.83`, [public weights](https://www.kaggle.com/datasets/pascalledesma/deep-past-byt5-models)). |
+| **Playground Series S6E8** | Closed (Aug 2026) | **`#54 / 3,531`** (top 1.5%) | `0.97127` public / `0.97103` private; nested 5-fold CV rejected weaker candidates and locked a verified regime-calibrated rank fusion. |
+| **Soil Grain Size from Photos** | Closed (Nov 2026) | **`#86 / 1,070`** (top 8%) | Own `0.85 / 0.15` monotone CDF blend over two granulometry routes (`9.87045` public / `12.38285` private). |
+| **Name That LLM** | Active (Jan 2027) | **`#201 / 8,260`** (top 2.4%) | `0.730` balanced accuracy; deletion and singleton controls exposed a `+0.13` OOF Sinkhorn mirage vs `0.000` LB on the prompt-disjoint hidden set. |
+| **NeurIPS Smart Buildings** | Active (Jan 2027) | **`#321 / 801`** (`+218` places) | `0.00973` vs `0.01001` RLS baseline by switching to a receding-horizon 2-node thermal-mass MPC controller (`-4.88%` across 10 full episodes, `6/6` untouched held-out building wins). |
+| **Verifiable Quantum Circuits** | Active (Jan 2027) | **`#571 / 4,273`** (top 13.4%) | `33.62343` multi-salt verified; vetoed an ACC1 DQI port before spending Kaggle compute after local gate census showed `+78.6k` excess Toffolis. |
+| **Enveda CASMI26** | Active (Dec 2026) | `0.514` MRR@25 | Molecule-disjoint 5-fold cross-fit validation caught public-fork leakage and silent fallbacks, vetoing a `0.497` regression. |
+
+Active December tracks also include **Physical-Engineering's Last Exam (`PELE`)** (code-gated verification and deterministic dev-set audits), **Santa 2026** (48-register exact-arithmetic instruction synthesis checked by a local exact referee over 1,000 puzzles) and **Generalist Gaming Agent** (lockstep browser-game evaluation). The recurring lesson across lanes is simple: build verifiable local oracles and full-episode calibration first, audit grading contracts for silent fallbacks and leakage, and veto changes inside one standard error of a byte-verified baseline.
 
 ### [fplbench](https://github.com/PascalAI2024/fplbench) · forecasts you can score
 
