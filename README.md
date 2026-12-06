@@ -312,7 +312,7 @@ Before paying for fine-tuning, we tested whether Haru-4B, an open full-duplex sp
 
 ### [Kaggle](https://www.kaggle.com/pascalledesma) · machine learning competitions and research
 
-Kaggle Competitions Expert (`46` competitions entered as of December 2026, `1` silver and `1` bronze medal; profile rank `1,778 / 225,021`, November 2026 snapshot). Completed MIT IDSS's Data Science and Machine Learning program in 2025.
+Kaggle Competitions Expert (`46` competitions entered as of December 2026, `1` silver and `1` bronze medal; profile rank `1,778 / 224,263`, November 2026 snapshot). Completed MIT IDSS's Data Science and Machine Learning program in 2025.
 
 | Competition | State | Standing (verified Dec 5, 2026) | Engineering notes |
 |---|---|---|---|
