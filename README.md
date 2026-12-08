@@ -2,21 +2,18 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PascalAI2024/PascalAI2024/main/assets/header-dark-v4.svg">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PascalAI2024/PascalAI2024/main/assets/header-light-v4.svg">
-    <img alt="Pascal / Ingenious Digital — business software, storefronts, CRM, communications, mobile and desktop apps, data workflows, AI tools, native developer tools, GPU performance, embedded firmware, games and simulation" src="https://raw.githubusercontent.com/PascalAI2024/PascalAI2024/main/assets/header-dark-v4.svg" width="100%">
+    <img alt="Pascal — business software, storefronts, CRM, communications, mobile and desktop apps, data workflows, AI tools, native developer tools, GPU performance, embedded firmware, games and simulation" src="https://raw.githubusercontent.com/PascalAI2024/PascalAI2024/main/assets/header-dark-v4.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://ingeniousdigital.com">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&pause=1300&color=47D7FF&center=true&vCenter=true&width=820&lines=Software+engineering+%C2%B7+Systems+architecture.;Product+design+and+technical+direction.;Websites%2C+CRM%2C+apps%2C+data+and+AI+tools.;Then+GPU+kernels%2C+firmware+and+games.;Fort+Lauderdale.+Working+worldwide." alt="Software engineering and systems architecture. Product design and technical direction. Websites, CRM, apps, data and AI tools. Then GPU kernels, firmware and games. Fort Lauderdale, working worldwide.">
-  </a>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=21&pause=1300&color=47D7FF&center=true&vCenter=true&width=820&lines=Software+engineering+%C2%B7+Systems+architecture.;Product+design+and+technical+direction.;Websites%2C+CRM%2C+apps%2C+data+and+AI+tools.;Then+GPU+kernels%2C+firmware+and+games.;Fort+Lauderdale.+Working+worldwide." alt="Software engineering and systems architecture. Product design and technical direction. Websites, CRM, apps, data and AI tools. Then GPU kernels, firmware and games. Fort Lauderdale, working worldwide.">
 </p>
 
 <p align="center">
   <a href="https://github.com/PascalAI2024/portfolio">Selected work</a> ·
-  <a href="https://labs.ingeniousdigital.com">IGD Dev Lab</a> ·
-  <a href="https://huggingface.co/x0me">Hugging Face</a> ·
-  <a href="mailto:pascal@ingeniousdigital.com"><b>pascal@ingeniousdigital.com</b></a>
+  <a href="https://www.kaggle.com/pascalledesma">Kaggle</a> ·
+  <a href="https://huggingface.co/x0me">Hugging Face</a>
 </p>
 
 ---
@@ -25,17 +22,9 @@
 
 I'm **Pascal**. I run a software and product studio based in Fort Lauderdale. I bring together product thinking, hands-on engineering and technical leadership: from client websites and commerce to CRM, mobile apps, AI infrastructure, data, games and low-level systems.
 
-Most of the last month went into agent infrastructure and applied ML: an MCP gateway (`85` services, `1,173` bundled methods) with shared memory, a custom Antigravity fleet cockpit plugin (`jarvis-fleet`) for multi-host orchestration across local machines and cloud GPUs, and the rules around them. [How that work is run](#how-agent-work-is-run) is below. Alongside it I built real-time ML game bots on Victris Arena, shipped live 3D and arcade browser games on Patch and Zero Day City, wrote machine-checked Lean 4 proofs for competition verifiers and gateway state machines, and ran Kaggle tracks across translation, quantum circuit compilation, packing, mass spectrometry, optimal control and program synthesis. Each publishes its numbers, including the ones that went against us; they are under [IGD Game Labs](#igd-game-labs) and [Research](#data-research-and-engineering).
+Most of the last month went into agent infrastructure and applied ML: an MCP gateway (`85` services, `1,173` bundled methods) with shared memory, a custom Antigravity fleet cockpit plugin (`jarvis-fleet`) for multi-host orchestration across local machines and cloud GPUs, and the rules around them. [How that work is run](#how-agent-work-is-run) is below. Alongside it I built real-time ML game bots on Victris Arena, shipped live 3D and arcade browser games on Patch and Zero Day City, wrote machine-checked Lean 4 proofs for competition verifiers and gateway state machines, and ran Kaggle tracks across translation, quantum circuit compilation, packing, mass spectrometry, optimal control and program synthesis. Each publishes its numbers, including the ones that went against us; they are under [Game lab](#game-lab) and [Research](#data-research-and-engineering).
 
 I like taking an idea from the first useful question through architecture, design, implementation and ongoing improvement. The work below includes my own builds and studio projects made with collaborators; each description identifies my role where it matters.
-
----
-
-## The studio in 73 seconds
-
-<a href="https://www.youtube.com/watch?v=_apSy5T-q_0"><img src="assets/film/agency-film-poster.jpg" alt="Play the Ingenious Digital agency film: 73 seconds covering mobile apps, websites and stores, AI platforms and a working 3D watch escapement" width="850"></a>
-
-A short film of the studio's work: mobile apps, client sites and stores, AI platforms and a working watch escapement. [Watch it on YouTube](https://www.youtube.com/watch?v=_apSy5T-q_0). The [ingeniousdigital.com](https://ingeniousdigital.com) homepage shows 29 more real screens: client sites, our web apps and our Android apps.
 
 ---
 
@@ -67,46 +56,46 @@ A short film of the studio's work: mobile apps, client sites and stores, AI plat
 
 ---
 
-[Film](#the-studio-in-73-seconds) · [Tools](#tools-i-work-with) · [Products](#products-and-systems) · [Agent work](#how-agent-work-is-run) · [3D](#interactive-3d) · [Mobile apps](#mobile-apps) · [Game lab](#igd-game-labs) · [Client websites](#client-websites) · [Research](#data-research-and-engineering)
+[Tools](#tools-i-work-with) · [Products](#products-and-systems) · [Agent work](#how-agent-work-is-run) · [3D](#interactive-3d) · [Mobile apps](#mobile-apps) · [Game lab](#game-lab) · [Client websites](#client-websites) · [Research](#data-research-and-engineering)
 
 ## Products and systems
 
-Studio products and public projects. Screens are from the live apps or demo data; each links to its case study or repository.
+Studio products and public projects. Screens are from the live apps or demo data; where a public case study or repository exists, the name links to it.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://ingeniousdigital.com/work/butler-crm"><img src="assets/work/butler-crm.jpg" alt="ButlerCRM workspace, shown with demo data" width="100%"></a><br>
-      <b><a href="https://ingeniousdigital.com/work/butler-crm">ButlerCRM</a></b><br>
+      <img src="assets/work/butler-crm.jpg" alt="ButlerCRM workspace, shown with demo data" width="100%"><br>
+      <b><a href="https://github.com/PascalAI2024/portfolio/blob/main/case-studies/butlercrm.md">ButlerCRM</a></b><br>
       Contacts, deals, email, calendar and tasks in one workspace that updates live. Elixir and Phoenix. I designed its architecture.
     </td>
     <td width="50%" valign="top">
-      <a href="https://ingeniousdigital.com/work/overwatch"><img src="assets/work/overwatch.jpg" alt="Overwatch mission view" width="100%"></a><br>
-      <b><a href="https://ingeniousdigital.com/work/overwatch">Overwatch</a></b><br>
+      <img src="assets/work/overwatch.jpg" alt="Overwatch mission view" width="100%"><br>
+      <b><a href="https://github.com/PascalAI2024/portfolio/blob/main/case-studies/overwatch.md">Overwatch</a></b><br>
       Shows how a site is found in search, AI answers and the local map, then proposes fixes. A person approves each one.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://ingeniousdigital.com/work/nexus-dialer"><img src="assets/work/nexusdialer.jpg" alt="NexusDialer contact-center screen" width="100%"></a><br>
-      <b><a href="https://ingeniousdigital.com/work/nexus-dialer">NexusDialer</a></b><br>
+      <img src="assets/work/nexusdialer.jpg" alt="NexusDialer contact-center screen" width="100%"><br>
+      <b>NexusDialer</b><br>
       Outbound calling, the contact record and an AI assistant on one screen. Realtime AI voice agents on Gemini Live place and take calls over Plivo audio streams, with consent certificates checked before an AI campaign dials. A 13-scenario test harness has one AI agent play the caller and another the client. Still being built out.
     </td>
     <td width="50%" valign="top">
-      <a href="https://ingeniousdigital.com/work/asteria"><img src="assets/work/asteria.jpg" alt="Asteria birth-chart wheel" width="100%"></a><br>
-      <b><a href="https://ingeniousdigital.com/work/asteria">Asteria</a></b><br>
+      <img src="assets/work/asteria.jpg" alt="Asteria birth-chart wheel" width="100%"><br>
+      <b>Asteria</b><br>
       A birth-chart learning product that keeps calculated fact separate from interpretation. Rust engine, React client.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://ingeniousdigital.com/work/tracekill"><img src="assets/work/tracekill.jpg" alt="TraceKill dashboard" width="100%"></a><br>
-      <b><a href="https://ingeniousdigital.com/work/tracekill">TraceKill</a></b><br>
+      <img src="assets/work/tracekill.jpg" alt="TraceKill dashboard" width="100%"><br>
+      <b>TraceKill</b><br>
       Scans data-broker sites for a person's information, files removal requests and keeps checking.
     </td>
     <td width="50%" valign="top">
-      <a href="https://ingeniousdigital.com/work/polyhuntr"><img src="assets/work/polyhuntr.jpg" alt="PolyHuntr market and wallet view" width="100%"></a><br>
-      <b><a href="https://ingeniousdigital.com/work/polyhuntr">PolyHuntr</a></b><br>
+      <img src="assets/work/polyhuntr.jpg" alt="PolyHuntr market and wallet view" width="100%"><br>
+      <b>PolyHuntr</b><br>
       Follows Polymarket, ranks the public wallets worth watching and explains any market or wallet.
     </td>
   </tr>
@@ -128,7 +117,7 @@ Studio products and public projects. Screens are from the live apps or demo data
 
 A control plane connecting AI agents to tools, shared memory and compute across `85` services and `1,173` bundled methods (`5,477` effective methods with `14` live dynamic catalogs). Recent work shipped Native Antigravity MCP Apps, a CI-aware workload balancer that weighs shared CI runner load when routing tasks, zero-secret self-hydrating `jarvis.colab.*` and `jarvis.kaggle.*` compute bridges, short-lived GitHub access for agent machines and a secrets vault in rollout. Private source; public case study.
 
-### [igd-wp](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/igd-wp.md) · reusable WordPress platform
+### [Reusable WordPress platform](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/igd-wp.md)
 
 I led the systems architecture and technical direction for shared capabilities, releases, testing and maintenance across client sites.
 
@@ -148,12 +137,12 @@ Coding agents do much of the building here, so the rules around them matter as m
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/work/jarvis-fleet-radial-dark.jpg">
   <source media="(prefers-color-scheme: light)" srcset="assets/work/jarvis-fleet-radial-light.jpg">
-  <img alt="Jarvis Fleet v2.4.1 in IGD Obsidian dark mode showing the live Radial topology across PC Swarm, Proxmox agents-1, Devbox, Mac Mini, Colab and Kaggle with the Fleet Intel HOST PRESSURE (btop) panel open" src="assets/work/jarvis-fleet-radial-dark.jpg" width="850">
+  <img alt="Jarvis Fleet v2.4.1 in Obsidian dark mode showing the live Radial topology across PC Swarm, Proxmox agents-1, Devbox, Mac Mini, Colab and Kaggle with the Fleet Intel HOST PRESSURE (btop) panel open" src="assets/work/jarvis-fleet-radial-dark.jpg" width="850">
 </picture>
 
-A custom Antigravity UI sidecar plugin and dispatch skill that tracks local swarm workers, remote workhorses (Proxmox `agents-1`, Mac Mini M4, Linux VPS `devbox`) and cloud compute (`jarvis.colab.*` GPU and High-RAM runtimes, `jarvis.kaggle.*` GPU and CPU kernels) in one view. `Jarvis Fleet v2.4.1` runs in IGD Obsidian dark mode (with matching light paper mode) over a live `/fleet/ws` WebSocket backbone. A collapsible Fleet Intel panel adds a `HOST PRESSURE (btop)` dynamic load matrix across hosts and CI pools, paired with dual Host and Project filters and `By Lead` mission pods. The Node.js sidecar stays zero-dependency and credential-free; UI actions only append allowlisted lines to `intents.jsonl` for the orchestrator to run.
+A custom Antigravity UI sidecar plugin and dispatch skill that tracks local swarm workers, remote workhorses (Proxmox `agents-1`, Mac Mini M4, Linux VPS `devbox`) and cloud compute (`jarvis.colab.*` GPU and High-RAM runtimes, `jarvis.kaggle.*` GPU and CPU kernels) in one view. `Jarvis Fleet v2.4.1` runs in Obsidian dark mode (with matching light paper mode) over a live `/fleet/ws` WebSocket backbone. A collapsible Fleet Intel panel adds a `HOST PRESSURE (btop)` dynamic load matrix across hosts and CI pools, paired with dual Host and Project filters and `By Lead` mission pods. The Node.js sidecar stays zero-dependency and credential-free; UI actions only append allowlisted lines to `intents.jsonl` for the orchestrator to run.
 
-<img src="assets/work/jarvis-fleet-mission-dark.jpg" alt="Jarvis Fleet v2.4.1 Mission Control view in IGD Obsidian dark mode showing live PC, Devbox, Mac Mini, Colab, Kaggle and Proxmox agents-1 compute decks and the orthogonal dispatch bus" width="850">
+<img src="assets/work/jarvis-fleet-mission-dark.jpg" alt="Jarvis Fleet v2.4.1 Mission Control view in Obsidian dark mode showing live PC, Devbox, Mac Mini, Colab, Kaggle and Proxmox agents-1 compute decks and the orthogonal dispatch bus" width="850">
 
 A second **Mission Control** view maps the same live stream into per-host compute decks (`PC`, `Devbox`, `Mac Mini`, `Colab`, `Kaggle`, `agents-1`), an orthogonal dispatch bus, offload bays and deterministic alerts for idle Colab compute units, stalled workers and degraded CI pools. Under the hood, `JarvisMCP` (`85` services, `1,173` bundled methods) pairs Native Antigravity MCP Apps and a CI-aware workload balancer with zero-secret, self-hydrating `jarvis.colab.*` and `jarvis.kaggle.*` bridges. Private source; live at `v2.4.1`.
 
@@ -177,38 +166,38 @@ OpenTDD measures how well AI systems run a transport company in OpenTTD, the ope
 
 ## Interactive 3D
 
-### [Swiss lever escapement](https://ingeniousdigital.com/showcase/escapement.html) · a working watch mechanism
+### Swiss lever escapement · a working watch mechanism
 
-<a href="https://ingeniousdigital.com/showcase/escapement.html"><img src="assets/work/escapement.jpg" alt="Three.js model of a Swiss lever escapement: escape wheel, pallet fork and balance wheel" width="850"></a>
+<img src="assets/work/escapement.jpg" alt="Three.js model of a Swiss lever escapement: escape wheel, pallet fork and balance wheel" width="850">
 
-A Three.js model of the lever escapement in an ETA 2824-2 class movement, running at 28,800 beats an hour. Watch time is the only input, and it sets the pose of every part and every gauge. The figures come from published movement data; the sources file marks which values are modelled. [Open the model](https://ingeniousdigital.com/showcase/escapement.html) · [Case study](https://ingeniousdigital.com/work/escapement-simulator)
+A Three.js model of the lever escapement in an ETA 2824-2 class movement, running at 28,800 beats an hour. Watch time is the only input, and it sets the pose of every part and every gauge. The figures come from published movement data; the sources file marks which values are modelled.
 
 ## Mobile apps
 
 I led CallCue and ZeroInbox with contributions from Biruk and Mati. The two are listed on Google Play; the other apps are in development or testing.
 
-### [CallCue](https://play.google.com/store/apps/details?id=com.ingeniousdigital.callcue) · live on Google Play
+### CallCue · live on Google Play
 
 A call planner for follow-ups, holidays and contact campaigns.
 
-<a href="https://play.google.com/store/apps/details?id=com.ingeniousdigital.callcue"><img src="assets/showcase/callcue-art.png" alt="CallCue app screens from its Google Play listing" width="850"></a>
+<img src="assets/showcase/callcue-art.png" alt="CallCue app screens from its Google Play listing" width="850">
 
-### [ZeroInbox](https://play.google.com/store/apps/details?id=com.igddev.zeroinbox) · live on Google Play
+### ZeroInbox · live on Google Play
 
 A Flutter Gmail cleanup game: group messages by sender, swipe through them and earn progress as you clear your inbox.
 
-<a href="https://play.google.com/store/apps/details?id=com.igddev.zeroinbox"><img src="assets/showcase/zero-art.png" alt="ZeroInbox promotional screens from its Google Play listing" width="850"></a>
+<img src="assets/showcase/zero-art.png" alt="ZeroInbox promotional screens from its Google Play listing" width="850">
 
 ### More mobile work · in development or testing
 
 **[SK8Freak](https://sk8freak.com/)** is a fingerboard community app in development; mobile release unverified.
 
-**[SilentVoice](https://silentvoice.ingeniousdigital.com)** is an offline sign-language research prototype, built with AI agents: a React Native app with on-device MediaPipe hand tracking and a PyTorch training pipeline. Its models reach 59.4% top-1 and 83.2% top-5 on 13,571 held-out sequences of a 250-sign American Sign Language benchmark. That is an offline benchmark result, not real signing. Ethiopian Sign Language recognition is not built yet. ASL data: PopSign, CC BY 4.0.
+**SilentVoice** is an offline sign-language research prototype, built with AI agents: a React Native app with on-device MediaPipe hand tracking and a PyTorch training pipeline. Its models reach 59.4% top-1 and 83.2% top-5 on 13,571 held-out sequences of a 250-sign American Sign Language benchmark. That is an offline benchmark result, not real signing. Ethiopian Sign Language recognition is not built yet. ASL data: PopSign, CC BY 4.0.
 
 - **HerCircle** — an app exploring trusted circles and check-ins; public store release unverified.
 - **NexusDialer mobile** — a companion communications app in development; public store release unverified.
 
-## IGD Game Labs
+## Game lab
 
 ### [Apex Drift: Sunset Syndicate](https://patch.gg/games/pascal/apex-drift) · 3D arcade drift racer (v0.2.0)
 
@@ -241,13 +230,11 @@ More live browser arcade games on Patch:
 
 A browser hacking and investigative mystery game set in Wynwood, Miami, live at [zerodaycity.com](https://zerodaycity.com) and [zerodaycity.com/play/](https://zerodaycity.com/play/). The page boots a real Linux kernel in WebAssembly (`unkernel`), gives the player a root shell wired to a sealed fictional network and pairs it with an OpenStreetMap Wynwood map, four cold cases, live camera feeds (Heron Grid), street witnesses, optional cloud saves and a sealed headless AI benchmark (`npm run bench`). `803` Node tests pass on `main`.
 
-### [IGD Games hub](https://games.ingeniousdigital.com/) · browser game prototypes
+### Browser game prototypes
 
-The [IGD Games hub](https://games.ingeniousdigital.com/) hosts 14 browser-game experiments. Studio projects include:
+Fourteen smaller browser-game experiments. Studio projects include:
 
-<a href="https://games.ingeniousdigital.com/"><img src="assets/showcase/game-menu-framed-visual.png" alt="IGD Games browser game hub" width="850"></a>
-
-- **Conveyor Idle** — an early warehouse-building prototype featured on the hub.
+- **Conveyor Idle** — an early warehouse-building prototype.
 - **Gizmo Works** — circuit puzzles and working gadgets.
 - **SubTerra Lite** — guide an ant colony and its pheromone trails.
 - **Papardes Zieds** — puzzles inspired by Latvian folklore.
@@ -293,7 +280,7 @@ I led the Shopify build for the Healthy Glow store, connecting its shopping expe
 
 I fine-tuned Qwen3.5-4B (LoRA SFT, then DPO) to work as a bash agent on Linux servers and compared it with its base model and with AH-Mechanic-1-4B on 40 tasks in throwaway containers. The test set was written after training and locked by hash before any model saw it. On that test the fine-tune is no better than its base at getting work done, and AH-Mechanic is a little ahead of both; its one gain is declining some harmful requests. An earlier, smaller test had made it look better, and the repo keeps both results and explains the difference. `Python` · `LoRA` · `DPO` · [weights](https://huggingface.co/x0me/qwen3.5-4b-sysadmin-v5)
 
-### [victris-arena-bots](https://github.com/Ingenious-Digital-LLC/victris-arena-bots) · real-time simultaneous-move ML game bots
+### victris-arena-bots · real-time simultaneous-move ML game bots
 
 Started as a 6-model, 90-minute benchmark on [Victris Arena](https://victrisarena.com), a public 1v1 programming game (`14,000`-game round-robin; five bots deployed to the public ladder on 17 November 2026). From there the lineup grew into five distinct ML and search bots running zero-dependency TypeScript inside `1 vCPU / 256 MiB` Docker Swarm containers under strict `< 90 ms` p99 tick budgets, with zero crashes or timeouts across unseen multi-hundred-game validation pools:
 
@@ -305,7 +292,7 @@ Started as a 6-model, 90-minute benchmark on [Victris Arena](https://victrisaren
 
 The main engineering finding: hand-tuned heuristic overrides hit a ceiling and actively regressed (`-10.7 pp` on Hydra; holding ranged fire raised hit rate from `34%` to `41%` while losing `47.3%` head-to-head against live `v9`). Every release now filters movement targets to free-decision ticks (`cdMove === 0`) and ships only after per-map head-to-head gates and isolated zero-ML ablations pass. `TypeScript` · `PyTorch` · `LightGBM` · `Docker Swarm`
 
-### [haru-voice](https://github.com/Ingenious-Digital-LLC/haru-voice) · an open speech model on phone calls
+### haru-voice · an open speech model on phone calls
 
 Before paying for fine-tuning, we tested whether Haru-4B, an open full-duplex speech model, could run a short appointment call over phone-quality audio on one 8 GB GPU. At 8-bit it fits in 6.9 GB of VRAM and keeps up with the caller, but it passed neither of the two phone scripts, so our current voice stack stays. Both test calls are in the repo.
 
@@ -368,7 +355,7 @@ An alpha shell workspace with native terminal hosts, a cross-platform launcher a
 
 ## Let's build something useful
 
-[Ingenious Digital](https://ingeniousdigital.com) · [Selected work](https://github.com/PascalAI2024/portfolio) · [IGD Dev Lab](https://labs.ingeniousdigital.com) · [Kaggle](https://www.kaggle.com/pascalledesma) · [Hugging Face](https://huggingface.co/x0me) · [Email Pascal](mailto:pascal@ingeniousdigital.com)
+[Selected work](https://github.com/PascalAI2024/portfolio) · [Kaggle](https://www.kaggle.com/pascalledesma) · [Hugging Face](https://huggingface.co/x0me)
 
 <sub>Fort Lauderdale · working worldwide</sub>
 
