@@ -26,7 +26,11 @@
 
 I'm **Pascal**. I run **[Ingenious Digital](https://ingeniousdigital.com)**, a software and product studio based in Fort Lauderdale. I bring together product thinking, hands-on engineering and technical leadership: from client websites and commerce to CRM, mobile apps, AI infrastructure, data, games and low-level systems.
 
-Most of the last month went into agent infrastructure and applied ML: an MCP gateway (`85` services, `1,173` bundled methods) with shared memory, a custom Antigravity fleet cockpit plugin (`jarvis-fleet`) for multi-host orchestration across local machines and cloud GPUs, and the rules around them. [How that work is run](#how-agent-work-is-run) is below. Alongside it I built real-time ML game bots on Victris Arena, shipped live 3D and arcade browser games on Patch and Zero Day City, wrote machine-checked Lean 4 proofs for competition verifiers and gateway state machines, and ran Kaggle tracks across translation, quantum circuit compilation, packing, mass spectrometry, optimal control and program synthesis. Each publishes its numbers, including the ones that went against us; they are under [IGD Game Labs](#igd-game-labs) and [Research](#data-research-and-engineering).
+Recent work:
+
+- [Jarvis Fleet](#jarvis-fleet-cockpit) shows where agent jobs are running and which machines have room for more. `jarvis-pulse` is a Rust sidecar that reports CPU, memory, swap and disk usage.
+- [Self-Hydrating Agent37 and Ephemeral PR Agents](#self-hydrating-agent37-and-ephemeral-pr-agents): the Agent37 integration refreshes its own API schema; a separate change under review adds short-lived runners for pull request CI.
+- [Kaggle](#kaggle--machine-learning-competitions-and-research): Santa 2026 scored `166,855` against a local exact referee. Name That LLM was `#204 / 8,292` with `0.730` balanced accuracy in the December 6 snapshot.
 
 I like taking an idea from the first useful question through architecture, design, implementation and ongoing improvement. The work below includes my own builds and studio projects made with collaborators; each description identifies my role where it matters.
 
@@ -144,7 +148,7 @@ Coding agents do much of the building here, so the rules around them matter as m
 - **Fast models first, frontier models where it counts.** System 1 models, named after Kahneman's fast thinking, return a typed answer with a calibrated probability for classification, scoring, routing and extraction. They go first, and anything below the confidence gate escalates to a System 2 frontier model (Claude Opus 5.5, Fable 5.2, GPT-6.2 Sol) or a person. TypeSafe's Jev already suggests where each note in our knowledge base belongs, and we use its answer only above the gate. We are integrating Cloudflare Workers AI's Clef and Clef-flash (decisions) and Clairic (extraction) now. Gemini 4, Grok 4.7 and MiniMax M3 take second opinions and mechanical work.
 - **Secrets stay out of agents.** Coding agents start with secrets removed from their environment. A secrets vault with short-lived credentials, a one-time handoff that expires after 60 seconds, and recovery shares held by me is in rollout; it is not finished.
 
-### Jarvis Fleet Cockpit · multi-host AI infrastructure (v2.4.1)
+### Jarvis Fleet Cockpit
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/work/jarvis-fleet-radial-dark.jpg">
@@ -152,11 +156,17 @@ Coding agents do much of the building here, so the rules around them matter as m
   <img alt="Jarvis Fleet v2.4.1 in IGD Obsidian dark mode showing the live Radial topology across PC Swarm, Proxmox agents-1, Devbox, Mac Mini, Colab and Kaggle with the Fleet Intel HOST PRESSURE (btop) panel open" src="assets/work/jarvis-fleet-radial-dark.jpg" width="850">
 </picture>
 
-A custom Antigravity UI sidecar plugin and dispatch skill that tracks local swarm workers, remote workhorses (Proxmox `agents-1`, Mac Mini M4, Linux VPS `devbox`) and cloud compute (`jarvis.colab.*` GPU and High-RAM runtimes, `jarvis.kaggle.*` GPU and CPU kernels) in one view. `Jarvis Fleet v2.4.1` runs in IGD Obsidian dark mode (with matching light paper mode) over a live `/fleet/ws` WebSocket backbone. A collapsible Fleet Intel panel adds a `HOST PRESSURE (btop)` dynamic load matrix across hosts and CI pools, paired with dual Host and Project filters and `By Lead` mission pods. The Node.js sidecar stays zero-dependency and credential-free; UI actions only append allowlisted lines to `intents.jsonl` for the orchestrator to run.
+Jarvis Fleet is an Antigravity plugin for tracking coding agents on local machines, remote hosts and cloud runtimes. It shows active jobs and host load from a live WebSocket feed, with filters by host, project and lead. The Node.js UI sidecar holds no credentials and passes only allowed requests to the orchestrator.
 
 <img src="assets/work/jarvis-fleet-mission-dark.jpg" alt="Jarvis Fleet v2.4.1 Mission Control view in IGD Obsidian dark mode showing live PC, Devbox, Mac Mini, Colab, Kaggle and Proxmox agents-1 compute decks and the orthogonal dispatch bus" width="850">
 
-A second **Mission Control** view maps the same live stream into per-host compute decks (`PC`, `Devbox`, `Mac Mini`, `Colab`, `Kaggle`, `agents-1`), an orthogonal dispatch bus, offload bays and deterministic alerts for idle Colab compute units, stalled workers and degraded CI pools. Under the hood, `JarvisMCP` (`85` services, `1,173` bundled methods) pairs Native Antigravity MCP Apps and a CI-aware workload balancer with zero-secret, self-hydrating `jarvis.colab.*` and `jarvis.kaggle.*` bridges. Private source; live at `v2.4.1`.
+Mission Control shows the same jobs by machine and flags stalled workers, idle cloud runtimes and degraded CI pools. The separate Rust sidecar, `jarvis-pulse`, reports CPU, memory, swap and disk usage over Fleet's WebSocket. The screenshots show v2.4.1.
+
+### Self-Hydrating Agent37 and Ephemeral PR Agents
+
+JarvisMCP refreshes Agent37's public OpenAPI schema at startup and every six hours. It keeps the last verified schema if a refresh fails and exposes only reviewed operations.
+
+The ephemeral PR runner is under review. It provisions an Agent37 runner when the shared CI pool needs extra capacity, rather than keeping another runner online.
 
 ### The multi-agent cockpit (`herdr-kit`)
 
@@ -319,12 +329,12 @@ Kaggle Competitions Expert (`46` competitions entered as of December 2026, `1` s
 | **Deep Past Machine Translation** | Closed (Mar 2026) | **`#67 / 2,674`** (top 2.5%) | Solved tablet alignment and `<gap>` formatting, ensembled diverse ByT5 models and used metric-exact `sqrt(BLEU * chrF++)` MBR decoding for a positive private shakeup (`35.95` to `36.825`, [public weights](https://www.kaggle.com/datasets/pascalledesma/deep-past-byt5-models)). |
 | **Playground Series S6E8** | Closed (Aug 2026) | **`#54 / 3,531`** (top 1.5%) | `0.97103` private (`0.00020` behind `#2`); fast 5-fold CV library, nested rejection of weaker families and non-twin final selection. |
 | **Soil Grain Size from Photos** | Closed (Nov 2026) | **`#86 / 1,070`** (top 8%) | Final-24h baseline sweep jumped `43.28` to `12.38` private (also showed how blending on 10 public images overfit public `9.87` vs `12.17` private on the single strongest route). |
-| **Name That LLM** | Active (Jan 2027) | **`#204 / 8,292`** (top 2.5%) | `0.730` balanced accuracy; deletion and singleton controls exposed a `+0.13` OOF Sinkhorn mirage vs `0.000` LB on the prompt-disjoint hidden set. |
+| **Name That LLM** | Active (Jan 2027) | **`#204 / 8,292`** (top 2.5%) | `0.730` balanced accuracy. A `0.13` gain in local validation did not carry over to the leaderboard. |
 | **Enveda CASMI26** | Active (Dec 2026) | **`#382 / 6,938`** (`0.524`, top 5.5%) | Autopsied a `0.497` CV/LB sign-inversion regression, caught public-fork leakage and silent fallbacks, and shipped deterministic multi-spectrum analog reranking (`z=+13.62` OOS lift on Colab T4). |
 | **Google Quantum AI: Verifiable Quantum Circuit Compilation** (`$150k`) | Active (Jan 2027) | **`#259 / 4,290`** (`33.62347`, top 6.0%) | Multi-salt verified against unmodified official verifiers; vetoed an ACC1 DQI port before spending Kaggle compute after local gate census showed `+78.6k` excess Toffolis. |
 | **Squares in Squares** (`$50k`) | Active (Jul 2027) | **`#176 / 2,828`** (`22.08164`, top 6.2%) | Fixed an `np.radians` unit bug in the packing optimizer to move into bronze range; every candidate is checked against a local exact verifier. |
 | **NeurIPS Smart Buildings** | Active (Jan 2027) | **`#278 / 803`** (`0.00964`) | Replaced tuned RLS (`0.01001`) with a receding-horizon 2-node thermal-mass MPC controller (`0.00973` on R3, `0.00964` after R4 physics upgrade winning `20/20` full episodes across calibrated and untouched held-out buildings). |
-| **Santa 2026** (`$50k`) | Active (Jan 2027) | **`166,855`** (exact-referee verified) | Compiled C++20 DAG synthesis and 48-register straight-line program optimization verified against a local exact referee over `1,000` puzzles. |
+| **Santa 2026** (`$50k`) | Active (Jan 2027) | **`166,855`** (local exact referee; not a leaderboard rank) | Checked C++20 solutions against `1,000` puzzles. The programs use at most 48 registers. |
 
 Active December tracks also include **Physical-Engineering's Last Exam (`PELE`)** (code-gated verification and deterministic dev-set audits) and **Generalist Gaming Agent** (lockstep browser-game evaluation). The recurring lesson across lanes is simple: build verifiable local oracles and full-episode calibration first, audit grading contracts for silent fallbacks and leakage, and veto changes inside one standard error of a byte-verified baseline.
 
