@@ -13,7 +13,6 @@
 </p>
 
 <p align="center">
-  <a href="https://ingeniousdigital.com"><b>Ingenious Digital</b></a> ·
   <a href="https://github.com/PascalAI2024/portfolio">Selected work</a> ·
   <a href="https://labs.ingeniousdigital.com">IGD Dev Lab</a> ·
   <a href="https://huggingface.co/x0me">Hugging Face</a> ·
