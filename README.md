@@ -117,7 +117,7 @@ Studio products and public projects. Screens are from the live apps or demo data
 
 A control plane connecting AI agents to tools, shared memory and compute across `85` services and `1,173` bundled methods (`5,477` effective methods with `14` live dynamic catalogs). Recent work shipped Native Antigravity MCP Apps, a CI-aware workload balancer that weighs shared CI runner load when routing tasks, zero-secret self-hydrating `jarvis.colab.*` and `jarvis.kaggle.*` compute bridges, short-lived GitHub access for agent machines and a secrets vault in rollout. Private source; public case study.
 
-### [Reusable WordPress platform](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/igd-wp.md)
+### [Reusable WordPress platform](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/wordpress-platform.md)
 
 I led the systems architecture and technical direction for shared capabilities, releases, testing and maintenance across client sites.
 
@@ -242,7 +242,7 @@ Fourteen smaller browser-game experiments. Studio projects include:
 
 AI agents play-test builds through an agent bridge that freezes the game, steps it with input and returns state and a screenshot. In one pass over six games it found a button sitting off-screen that every passing test had missed.
 
-`TypeScript` · `Three.js` · `WebAssembly` · `Phaser` · `PixiJS` · `HTML5` · [Game lab story](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/igd-games.md)
+`TypeScript` · `Three.js` · `WebAssembly` · `Phaser` · `PixiJS` · `HTML5` · [Game lab story](https://github.com/PascalAI2024/portfolio/blob/main/case-studies/browser-game-lab.md)
 
 ## Client websites
 
